@@ -1,0 +1,11 @@
+{
+  "case": "cs4_separation",
+  "source_sheet": {
+    "file": "source.json",
+    "sha256": "19cf5bcff326758ee1c9260efbe347e2f081ed0efee9c563f140fcc563f0d18a"
+  },
+  "images": {
+    "file": "docs/optimization/sprint/oracle2/cs4_separation.png",
+    "sha256": "aa384c572fa7c4d5811529ddfae41d32550133ad9e8c32213f358632f58608d9"
+  }
+}
