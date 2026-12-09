@@ -9,7 +9,7 @@ from sketch2sim.optim.spec_loop import __main__ as command
 from sketch2sim.optim.spec_loop import stage
 
 from .test_spec_loop_general_case import CONDENSER_GOAL_C, neutral_chain
-from .test_spec_loop_stage import _log, chain  # noqa: F401 - the stage's fixture
+from .test_spec_loop_stage import _log, chain  # noqa: F401
 from .test_spec_loop_web_step import CONDENSER, ESTIMATE, SLOT, Harness, _web_run
 
 LABELS = ("part", "round_", "by", "call_id")
@@ -26,8 +26,6 @@ def _write_log(out: Path) -> list[dict]:
 
 
 def _preparations(monkeypatch) -> list[dict]:
-    """Each run of ``prepare_column``: the labels it was given and the door's sequence
-    numbers of its lines."""
     runs: list[dict] = []
     real = stage.prepare_column
 
@@ -68,9 +66,8 @@ def _not_read_back(lines: list[dict]) -> list[tuple]:
 
 
 def test_every_line_of_part_round0_reads_ok_and_read_back_ok_true(
-    chain,  # noqa: F811 - the stage's fixture
+    chain,  # noqa: F811
 ):
-    """The gate's words, on a total condenser (the crop)."""
     lines = _write_log(_crop_run(chain))
     assert any(w["part"] == "round0" for w in lines)
     assert _not_read_back(lines) == []
@@ -79,7 +76,6 @@ def test_every_line_of_part_round0_reads_ok_and_read_back_ok_true(
 def test_every_line_of_part_round0_reads_ok_and_read_back_ok_true_partial(
     neutral, tmp_path
 ):
-    """The gate's words, on a partial condenser."""
     lines = _write_log(_neutral_run(neutral, tmp_path))
     assert any(w["part"] == "round0" for w in lines)
     assert _not_read_back(lines) == []
@@ -88,9 +84,6 @@ def test_every_line_of_part_round0_reads_ok_and_read_back_ok_true_partial(
 def test_round_0s_preparation_of_the_column_is_written_under_part_column(
     neutral, tmp_path, monkeypatch
 ):
-    """Round 0's action prepares the column first; its lines carry part ``column``,
-    round 0, by rule and no call id, as on Wednesday's run; round 0's values follow
-    under part ``round0``."""
     runs = _preparations(monkeypatch)
     lines = {w["seq"]: w for w in _write_log(_neutral_run(neutral, tmp_path))}
     first = runs[0]

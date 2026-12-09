@@ -13,7 +13,7 @@ class _Components:
     def __init__(self, table):
         self.table, self.asked = table, []
 
-    def Item(self, name):  # noqa: N802 - the COM name
+    def Item(self, name):  # noqa: N802
         self.asked.append(name)
         if name not in self.table:
             raise RuntimeError("E_FAIL")
@@ -30,7 +30,7 @@ def _session(table):
 
 class _Broken:
     @property
-    def NormalBoilingPointValue(self):  # noqa: N802 - the COM name
+    def NormalBoilingPointValue(self):  # noqa: N802
         raise RuntimeError("E_FAIL")
 
     MolecularWeightValue = 50.0
@@ -77,7 +77,6 @@ def test_an_unverified_member_refuses_the_read_before_any_call():
 
 
 def test_a_real_run_of_the_loop_stage_takes_the_read(monkeypatch):
-    """The command wires the read for a run without stand-ins (``hooks`` None)."""
     seen = {}
 
     def fake_stage(folder, sheet, log, *, run_id, deps, watchdog, on_left):

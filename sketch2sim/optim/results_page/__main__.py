@@ -12,11 +12,10 @@ from . import build
 
 DONE, USAGE, NO_PAGE, INTERNAL, INTERRUPTED = 0, 2, 3, 5, 130
 TEMPORARY = ".tmp"
-"""The ending of the temporary file beside the page: ``NAME.results.html.tmp``."""
 
 
 class _Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> NoReturn:  # noqa: ARG002 - the message may echo input
+    def error(self, message: str) -> NoReturn:  # noqa: ARG002
         try:
             sys.stderr.write(self.format_usage())
         except (OSError, ValueError):
@@ -26,8 +25,6 @@ class _Parser(argparse.ArgumentParser):
 
 
 def _silence_stdout() -> None:
-    # standard output cannot be written: send what is left to the null device, so that the
-    # interpreter's last flush fails neither and the exit code stays (as the converter does)
     try:
         target = sys.stdout.fileno()
         null = os.open(os.devnull, os.O_WRONLY)
@@ -43,7 +40,7 @@ def _print(line: dict[str, Any]) -> None:
     try:
         sys.stdout.write(json.dumps(line, ensure_ascii=True) + "\n")
         sys.stdout.flush()
-    except (OSError, ValueError):  # the exit code alone is the answer
+    except (OSError, ValueError):
         _silence_stdout()
 
 
@@ -71,10 +68,6 @@ def _usage(rule: str) -> int:
 
 
 def write_page(page: Path, text: str) -> None:
-    """Write ``text`` as UTF-8 to ``page`` through the temporary file beside it and one replace.
-    A file of the temporary name that a stopped build left is removed and made anew, never
-    followed where it is a link; the temporary file is gone afterwards, also where the write
-    fails or a Ctrl+C stops it."""
     data = text.encode("utf-8")
     temporary = page.with_name(page.name + TEMPORARY)
     replaced = False
@@ -98,16 +91,13 @@ def write_page(page: Path, text: str) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
-    # the run folder's name and parent come from its absolute path, not from a resolve that
-    # follows a link: a run folder that is a link or a junction keeps its page beside it under
-    # its own name; the check that the page lies outside it looks at both forms
     try:
         folder = Path(os.path.abspath(args.run))
-        if not folder.name:  # the root of a drive
+        if not folder.name:
             return _usage("the run folder has no name")
         page = Path(os.path.abspath(args.out)) if args.out else folder.with_name(folder.name + build.PAGE_SUFFIX)
         inside = page.is_relative_to(folder) or page.resolve().is_relative_to(folder.resolve())
-    except (OSError, ValueError):  # a path that cannot be made absolute or resolved
+    except (OSError, ValueError):
         return _usage("--run or --out gives no path of a page")
     if inside:
         return _usage("the page may not lie inside the run folder")
@@ -121,13 +111,13 @@ def run(args: argparse.Namespace) -> int:
     except build.NoPage as no:
         _print({"code": "no_page", no.kind: no.what})
         return NO_PAGE
-    except Exception:  # noqa: BLE001 - an error of the builder: its code word here, its traceback below
+    except Exception:  # noqa: BLE001
         _traceback()
         _print({"code": "internal"})
         return INTERNAL
     try:
         write_page(page, text)
-    except Exception:  # noqa: BLE001 - the page cannot be written there, also where a folder stands
+    except Exception:  # noqa: BLE001
         _traceback()
         _print({"code": "write_failed"})
         return INTERNAL
@@ -140,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         return run(_parser().parse_args(argv))
     except KeyboardInterrupt:
         return INTERRUPTED
-    except Exception:  # noqa: BLE001 - any other error of the command: its code word, its traceback
+    except Exception:  # noqa: BLE001
         _traceback()
         _print({"code": "internal"})
         return INTERNAL

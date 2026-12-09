@@ -12,9 +12,8 @@ USAGE, INTERNAL, INTERRUPTED = 2, 5, 130
 
 class _Parser(argparse.ArgumentParser):
     subcommands: dict[str, argparse.ArgumentParser]
-    """The parsers of the commands whose rule of flags the parser alone cannot state."""
 
-    def error(self, message: str) -> NoReturn:  # noqa: ARG002 - the message may echo input
+    def error(self, message: str) -> NoReturn:  # noqa: ARG002
         try:
             sys.stderr.write(self.format_usage())
             _print({"code": "usage"})
@@ -82,8 +81,6 @@ def _parser() -> _Parser:
 
 
 def _one_way(args: argparse.Namespace) -> bool:
-    """``case-to-json`` takes either ``--source-sheet``, or ``--source-workbook`` with
-    ``--image`` (amendment 227, 227.3 item 3; amendment 228, 228.3 item 4)."""
     sheet, book, image = (getattr(args, name) is not None for name in ("source_sheet", "source_workbook", "image"))
     return (sheet and not book and not image) or (book and image and not sheet)
 
@@ -119,8 +116,6 @@ def _run(args: argparse.Namespace) -> tuple[int, list[dict[str, str]]]:
 
 
 def _silence_stdout() -> None:
-    # standard output is closed: send what is left to the null device, so that the
-    # interpreter's last flush prints nothing either
     try:
         target = sys.stdout.fileno()
         null = os.open(os.devnull, os.O_WRONLY)
@@ -143,14 +138,13 @@ def main(argv: list[str] | None = None) -> int:
             code, lines = _run(args)
     except KeyboardInterrupt:
         return INTERRUPTED
-    except Exception:  # noqa: BLE001 - an error of the converter is named, never shown
+    except Exception:  # noqa: BLE001
         code, lines = INTERNAL, [{"code": "internal"}]
     try:
         for line in lines:
             _print(line)
         sys.stdout.flush()
     except (OSError, ValueError):
-        # the exit code alone is the answer
         _silence_stdout()
     return code
 
