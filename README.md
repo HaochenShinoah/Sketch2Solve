@@ -13,7 +13,7 @@ There might be mismatch in agent file numbers between this repo and the paper su
 
 ## Before the first run
 
-1. A full clone made with git. A zip download does not run, because the run script needs git. Clone into a short folder, as in `C:\s2s`. A long path can break the install or a run on Windows, which allows 259 characters in a path. Below the clone's folder the longest path of the clone's own files has 86 characters, the environment of step 2 holds paths of about 160, and a run writes paths of about 160 and the run's name. So keep the folder's own path at 60 characters or less. In Windows PowerShell:
+1. A full clone made with git:
 
    ```powershell
    git clone https://github.com/HaochenShinoah/Sketch2Solve.git C:\s2s
