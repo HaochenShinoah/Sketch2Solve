@@ -6,7 +6,8 @@ There might be mismatch in agent file numbers between this repo and the paper su
 
 ## What you need
 
-- Windows, with a licensed Aspen HYSYS V11 that has been opened once by hand.
+- Windows, with a licensed Aspen HYSYS V11.
+- We strongly recommend you to use a machine with 32GB RAM or more to run the code. Although no local LLM is envolved, the search stage of our code will occupy significant amount of RAM usage.
 - Python 3.13 with its launcher `py`, as the installer of python.org sets it up, and Git on the PATH.
 - An OpenAI API key, in a key file `.env` (below).
 
@@ -35,7 +36,7 @@ There might be mismatch in agent file numbers between this repo and the paper su
 
    The install file also installs pytest, ruff and the notebook's kernel.
 
-3. The key file `.env` in the clone's top folder: one line `OPENAI_API_KEY=...` with your key, and no line that begins with `S2S_`. Git ignores this file. The two scripts of the folder `case` never open it, so its lines are yours to check: the run script reads only whether the file stands and how long it is. The Python code reads the key from it. A `.env` of 0 bytes counts as none, and the facts of `-PrintOnly` then say `.env at the root: empty`. The PowerShell window sets neither `PYTHONPATH` nor a variable whose name begins with `S2S_`: the run script refuses both.
+3. The key file `.env` in the clone's top folder: one line `OPENAI_API_KEY=...` with your key. Git ignores this file.
 
 ## Running a case
 
