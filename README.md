@@ -43,7 +43,7 @@ There might be mismatch in agent file numbers between this repo and the paper su
 powershell -NoProfile -ExecutionPolicy Bypass -File .\case\run_case_study.ps1 -Case Test1
 ```
 
-- `-Case` names a case folder of the folder `case`: `cs4`, `Test1` to `Test6`, or a case of your own ("A new case" below). 
+- `-Case` names a case folder of the folder `case`: `cs4`, `Test1` to `Test6`, or a case of your own. 
 ## Project structure
 
 ```text
