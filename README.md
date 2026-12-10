@@ -1,6 +1,6 @@
 # Sketch2Solve
 
-Sketch2Solve is the short name of Haochen and Ivan's final year research project for MEng Chemical Engineering Degree at Imperail College London. It is an optimization layer of LLM agents and a four-phase search around Aspen HYSYS flowsheets, based on and built inside a fork of Sketch2Simulation. The main package keeps the upstream's name, `sketch2sim`.
+Sketch2Solve is the short name of Haochen and Ivan's final year research project “From Process Diagram to Verified Pareto Front: Automated Multi-Objective Flowsheet Optimisation via Simulator-in-the-Loop Multi-Agent Systems” for MEng Chemical Engineering Degree at Imperail College London. It is an optimisation layer of LLM agents and a four-phase search around Aspen HYSYS flowsheets, based on and built inside a fork of Sketch2Simulation. The main package keeps the upstream's name, `sketch2sim`.
 
 There might be mismatch in agent file numbers between this repo and the paper submitted, apologise for any inconvenice.
 
@@ -45,44 +45,3 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\case\run_case_study.ps1 -C
 ```
 
 - `-Case` names a case folder of the folder `case`: `cs4`, `Test1` to `Test6`, or a case of your own. 
-## Project structure
-
-```text
-.
-├── README.md, pyproject.toml, requirements.txt, requirements_pinned.txt
-├── run_workflow.ipynb                  # notebook entry point of the pipeline (PipelineConfig + run_pipeline)
-├── case/                               # cs4 and Test1 to Test6 as workbooks with their drawings; run_case_study.ps1, show_runs.ps1
-├── sketch2sim/
-│   ├── config.py                       # models, decoding, timeouts (env-driven)
-│   ├── llm.py                          # the only module that talks to the OpenAI API
-│   ├── pipeline.py                     # the nine steps; CLI `python -m sketch2sim.pipeline`
-│   ├── agents/                         # descriptor, validator, extractor, basis, instantiation,
-│   │                                   # configuration, fixer, executor
-│   ├── mixing_points_normalizer.py, splitting_points_normalizer.py, coupling_normalizer.py,
-│   │   merge_simulation_scripts.py
-│   ├── utils/                          # orchestration, logging, unit-view helpers
-│   ├── RAG/                            # components_list.xlsx, mixture_recipes.txt, the retrieval code
-│   ├── instructions/                   # hysys_template_base.py + the two instruction files
-│   └── optim/                          # the optimization layer
-│       ├── agents/                     # the LLM agents of the layer, their harness, instructions and handbook tables
-│       ├── spec_loop/                  # the stages fork, d0 and loop: unit templates, proposed values, checked writes to HYSYS
-│       ├── hysys/                      # the HYSYS session and the registry of verified COM members
-│       ├── engine/                     # the search engine
-│       ├── case_sheet/                 # the case workbooks and their conversion into JSON files
-│       ├── results_page/               # the results page of a run
-│       └── settings/                   # the settings workbook template and its loader
-├── tools/
-│   ├── sprint/run_case.py              # the chain command that the run script starts
-│   ├── hysys_discover_com_api.py       # HYSYS COM probe with read-back (Windows; re-run on a new HYSYS version)
-│   ├── hysys_probes/                   # the HYSYS probes of the layer and their results, the two cs4 cases among them
-│   ├── optim/                          # the builder of the settings workbook template, and two scripts of the layer
-│   ├── paper/                          # the audits of a run, and the tables and figures of the authors' paper on this layer
-│   └── bench/                          # bench scripts
-├── docs/
-│   ├── HYSYS_COM_FACTS.md              # COM facts verified on Aspen HYSYS V11, incl. negative results
-│   └── optimization/                   # the data contracts, COM facts and reference list of the layer
-│       └── sprint/                     # the pages of the general chain and of the test sets, the development
-│                                       # sheets (dev_cases/, oracle2/)
-└── tests/                              # offline test suite (fake model layer); no API key needed
-    ├── optim/                          # tests of the optimization layer
-    └── paper/                          # tests of tools/paper
