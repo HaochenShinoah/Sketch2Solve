@@ -1,6 +1,6 @@
 # Sketch2Solve
 
-Sketch2Solve is the short name of Haochen and Ivan's final year research project “From Process Diagram to Verified Pareto Front: Automated Multi-Objective Flowsheet Optimisation via Simulator-in-the-Loop Multi-Agent Systems” for MEng Chemical Engineering Degree at Imperail College London. It is an optimisation layer of LLM agents and a four-phase search around Aspen HYSYS flowsheets, based on and built inside a fork of Sketch2Simulation. The main package keeps the upstream's name, `sketch2sim`.
+Sketch2Solve is the short name of Haochen and Ivan's final year research project “From Process Diagram to Verified Pareto Front: Automated Multi-Objective Flowsheet Optimisation via Simulator-in-the-Loop Multi-Agent Systems” for MEng Chemical Engineering Degree at Imperial College London. It is an optimisation layer of LLM agents and a four-phase search around Aspen HYSYS flowsheets, based on and built inside a fork of Sketch2Simulation. The main package keeps the upstream's name, `sketch2sim`.
 
 There might be mismatch in agent file numbers between this repo and the paper submitted, apologise for any inconvenice.
 
